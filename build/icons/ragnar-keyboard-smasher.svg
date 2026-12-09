@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: the Ragnar avatar (src/profile/default-avatar.svg) zoomed on the helmet and face, on a
+       rounded square with transparent corners. Regenerate PNGs with scripts/make-icons.sh. -->
+  <defs>
+    <clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath>
+    <radialGradient id="bg" cx=".5" cy=".38" r=".75">
+      <stop offset="0" stop-color="#ffe29a"/>
+      <stop offset="1" stop-color="#ffb703"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <g transform="translate(256 262) scale(1.3) translate(-256 -236)">
+  <!-- body -->
+  <path d="M96 512c0-86 70-140 160-140s160 54 160 140z" fill="#4361ee"/>
+  <!-- neck + head -->
+  <rect x="226" y="330" width="60" height="60" rx="26" fill="#f4b183"/>
+  <circle cx="256" cy="262" r="118" fill="#ffc9a3" stroke="#2b2140" stroke-width="10"/>
+  <!-- cheeks, eyes, smile -->
+  <circle cx="190" cy="300" r="20" fill="#ff8fa3" opacity=".7"/>
+  <circle cx="322" cy="300" r="20" fill="#ff8fa3" opacity=".7"/>
+  <circle cx="212" cy="262" r="16" fill="#2b2140"/>
+  <circle cx="300" cy="262" r="16" fill="#2b2140"/>
+  <circle cx="217" cy="256" r="5" fill="#fff"/>
+  <circle cx="305" cy="256" r="5" fill="#fff"/>
+  <path d="M222 318q34 30 68 0" fill="none" stroke="#2b2140" stroke-width="10" stroke-linecap="round"/>
+  <!-- little horned helmet -->
+  <path d="M130 218c0-72 56-112 126-112s126 40 126 112c-76-28-176-28-252 0z" fill="#9aa5b8" stroke="#2b2140" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="124" y="200" width="264" height="26" rx="13" fill="#ffb703" stroke="#2b2140" stroke-width="10"/>
+  <path d="M138 196C96 176 78 130 92 84c28 14 52 48 60 96z" fill="#fff7e6" stroke="#2b2140" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M374 196c42-20 60-66 46-112-28 14-52 48-60 96z" fill="#fff7e6" stroke="#2b2140" stroke-width="10" stroke-linejoin="round"/>
+</g>
+  </g>
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#2b2140" stroke-opacity=".35" stroke-width="6"/>
+</svg>

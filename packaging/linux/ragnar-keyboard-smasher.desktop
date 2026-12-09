@@ -1,0 +1,13 @@
+[Desktop Entry]
+# For running the AppImage or an unpacked build WITHOUT the pacman package (which installs its own
+# entry). Copy to ~/.local/share/applications/ and set Exec and Icon to the real paths.
+Type=Application
+Name=Ragnar the Keyboard Smasher
+Comment=A full-screen keyboard-smash toy for babies and toddlers
+Exec=/path/to/ragnar-keyboard-smasher-0.1.0.AppImage
+Icon=/path/to/ragnar-keyboard-smasher.svg
+Terminal=false
+Categories=Education;Game;
+Keywords=baby;toddler;keyboard;game;
+StartupWMClass=ragnar-keyboard-smasher
+StartupNotify=false

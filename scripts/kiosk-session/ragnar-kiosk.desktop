@@ -1,0 +1,9 @@
+[Desktop Entry]
+# A selectable login session (SDDM / greetd). Install as root:
+#   install -Dm755 scripts/kiosk-session/ragnar-kiosk-session /usr/local/bin/ragnar-kiosk-session
+#   install -Dm644 scripts/kiosk-session/ragnar-kiosk.desktop /usr/share/wayland-sessions/ragnar-kiosk.desktop
+Type=Application
+Name=Ragnar Kiosk
+Comment=Ragnar the Keyboard Smasher alone in a locked-down session
+Exec=/usr/local/bin/ragnar-kiosk-session
+DesktopNames=ragnar-kiosk

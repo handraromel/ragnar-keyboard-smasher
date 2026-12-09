@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-electron
+release
+docs
+spikes
+pnpm-lock.yaml
+public/fonts
+test-results
+playwright-report
+src/styles/tokens.css

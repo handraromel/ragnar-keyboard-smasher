@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+<title>Ragnar Phase 0 spike</title>
+<style>
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #111; color: #eee; display: flex; flex-direction: column; height: 100vh; }
+  header { padding: 10px 14px; background: #222; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 0; background: #4a7; color: #012; cursor: pointer; }
+  button.quit { background: #d55; color: #fff; margin-left: auto; }
+  #status { padding: 8px 14px; background: #181818; font-family: monospace; white-space: pre-wrap; }
+  #log { flex: 1; margin: 0; padding: 10px 14px; overflow: auto; font: 12px/1.35 monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Phase 0 spike</strong>
+  <button id="kioskOn">1. Kiosk ON</button>
+  <button id="kioskOff">Kiosk OFF</button>
+  <button id="lock">2. keyboard.lock()</button>
+  <button id="unlock">keyboard.unlock()</button>
+  <button id="domfs">DOM fullscreen</button>
+  <button id="voices">Voices</button>
+  <button id="speak">Speak "A"</button>
+  <button id="clear">Clear</button>
+  <button id="quit" class="quit">Quit</button>
+</header>
+<div id="status">starting…</div>
+<pre id="log"></pre>
+<script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "include": [
+    "electron",
+    "shared",
+    "tests/unit-electron",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "playwright.perf.config.ts",
+    "playwright.visual.config.ts",
+    "playwright.packaged.config.ts"
+  ]
+}

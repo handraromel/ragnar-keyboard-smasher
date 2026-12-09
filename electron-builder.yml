@@ -1,0 +1,58 @@
+# Linux packaging (plan §12.4). `pnpm dist:linux` builds the app first, then packages it.
+appId: dev.romel.ragnarsmasher
+productName: Ragnar the Keyboard Smasher
+artifactName: ${name}-${version}.${ext} # no spaces in file names
+directories:
+  output: release
+  buildResources: build # build/icons/NxN.png
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+asar: true
+# Electron fuses (plan §7.5), flipped at package time by electron-builder. Verify with:
+#   pnpm exec electron-fuses read --app release/linux-unpacked/ragnar-keyboard-smasher
+electronFuses:
+  runAsNode: false
+  enableNodeCliInspectArguments: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true # enforced on macOS/Windows only; harmless on Linux
+  grantFileProtocolExtraPrivileges: false # the app uses app://, never file://
+  enableCookieEncryption: true
+linux:
+  target:
+    - AppImage
+    - pacman
+    - dir
+  category: Education
+  icon: build/icons
+  maintainer: Ragnar the Keyboard Smasher contributors # name only: no email is published (package.json has none)
+  executableName: ragnar-keyboard-smasher
+  syncDesktopName: true # app_id / WM_CLASS must match the .desktop file (the KWin rule matches it)
+  synopsis: A full-screen keyboard-smash toy for babies and toddlers
+  description: >-
+    Every key, click or touch makes a colourful shape, letter or character with sound. Locked to
+    full screen; hold Esc for 10 seconds to leave.
+  desktop:
+    entry:
+      Name: Ragnar the Keyboard Smasher
+      Comment: A full-screen keyboard-smash toy for babies and toddlers
+      StartupWMClass: ragnar-keyboard-smasher
+      Keywords: baby;toddler;keyboard;game;
+      StartupNotify: 'false'
+pacman:
+  # Electron is bundled, so the system-Chromium defaults (ffmpeg, re2, snappy, libvpx, ...) that
+  # electron-builder adds are not needed. These are what the bundled binary links against.
+  depends:
+    - gtk3
+    - nss
+    - alsa-lib
+    - libxss
+    - libxtst
+    - libnotify
+    - xdg-utils
+    - at-spi2-core
+  # Spoken letters need speech-dispatcher + espeak-ng (docs/linux-setup.md); both are optional,
+  # so they are not hard dependencies.
+  compression: zstd

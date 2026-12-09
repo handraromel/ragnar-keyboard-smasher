@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-electron/
+release/
+spikes/phase0/results/
+test-results/
+playwright-report/
+*.log
+src/styles/tokens.css

@@ -1,0 +1,290 @@
+/* Motion (§3.7). Only transform and opacity animate here, except the tiny Esc ring's
+   stroke-dashoffset (information, 64 px, paint only). Every keyframe is wrapped in
+   no-preference; the reduce block below replaces motion with plain fades (§3.7.5). */
+
+.avatar-stage {
+  transition:
+    transform 450ms var(--ease-out),
+    opacity 450ms var(--ease-out);
+}
+
+/* Play pressed: the photo zooms toward the centre and fades while the menu fades out. It runs
+   in parallel with the lock request (the state is already `Locking`). */
+body[data-state='Locking'] #menu {
+  opacity: 0;
+  transition: opacity 450ms var(--ease-out);
+}
+
+body[data-state='Locking'] .avatar-stage {
+  transform: scale(1.5);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Launch: photo pops, letters drop one by one, the rest fades up. Total ≤ 700 ms. */
+  #menu[data-enter='launch'] .avatar-pop {
+    animation: pop 500ms var(--ease-spring) both;
+  }
+  #menu[data-enter='launch'] #title-letters span {
+    animation:
+      drop 400ms var(--ease-spring) calc(var(--i) * 40ms + 100ms) both,
+      letter-wave 7s ease-in-out calc(var(--i) * 90ms + 2.4s) infinite;
+  }
+  #menu[data-enter='launch'] .subtitle {
+    animation: rise 300ms var(--ease-out) 350ms both;
+  }
+  #menu[data-enter='launch'] .actions {
+    animation: rise 300ms var(--ease-out) 400ms both;
+  }
+  #menu[data-enter='launch'] .footer {
+    animation: fade 300ms var(--ease-out) 400ms both;
+  }
+
+  /* Welcome back (after the Esc hold or inactivity): the same, shortened to ≤ 400 ms. */
+  #menu[data-enter='back'] .avatar-pop {
+    animation: pop 280ms var(--ease-spring) both;
+  }
+  #menu[data-enter='back'] #title-letters span {
+    animation:
+      drop 240ms var(--ease-spring) calc(var(--i) * 20ms) both,
+      letter-wave 7s ease-in-out calc(var(--i) * 90ms + 1.6s) infinite;
+  }
+  #menu[data-enter='back'] .subtitle,
+  #menu[data-enter='back'] .actions {
+    animation: rise 220ms var(--ease-out) 120ms both;
+  }
+  #menu[data-enter='back'] .footer {
+    animation: fade 220ms var(--ease-out) 150ms both;
+  }
+
+  /* Idle: the photo bobs, the halo turns. */
+  .avatar-bob {
+    animation: bob 4s ease-in-out infinite;
+  }
+  .halo {
+    animation: spin 12s linear infinite;
+  }
+  /* A saved photo: one fast halo spin and a small pop. */
+  .avatar-wrap[data-saved='true'] .halo {
+    animation: spin 700ms var(--ease-out) 1;
+  }
+  .avatar-wrap[data-saved='true'] .avatar {
+    animation: reveal 450ms var(--ease-spring) 1;
+  }
+
+  /* Title: every few seconds a little wave runs through the letters, and they answer a tap. */
+  #title-letters span {
+    cursor: pointer;
+  }
+
+  /* Play: a soft ring ripples out now and then, pointing at the one thing to press. */
+  .btn-primary {
+    position: relative;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 5px solid var(--accent);
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    animation: ping 4s ease-out 3s infinite;
+  }
+  .btn-primary:hover::after,
+  .btn-primary:focus-visible::after,
+  .btn-primary:disabled::after {
+    animation: none;
+  }
+
+  /* Music on: a few notes drift up from the photo, as if it were humming along. */
+  body[data-music='on'] #menu:not([data-dim='true']) .music-notes {
+    display: block;
+  }
+  .music-notes span {
+    position: absolute;
+    left: calc(50% + var(--x));
+    bottom: 38%;
+    font-size: clamp(22px, 4vmin, 40px);
+    font-weight: 700;
+    color: var(--nc);
+    -webkit-text-stroke: 0.1em var(--outline);
+    paint-order: stroke fill;
+    opacity: 0;
+    animation: note-float 9s ease-in-out var(--d) infinite backwards;
+  }
+
+  /* Confirmations. */
+  .card input:checked + .card-body,
+  .color-chip input:checked + .chip-body {
+    animation: bounce 320ms var(--ease-out) 1;
+  }
+
+  .relock-glow {
+    animation: glow 1.6s ease-in-out infinite;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 10px 0 var(--accent-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Menus cross-fade instead of sliding; halo and photo stay still. */
+  #menu:not([hidden]) {
+    animation: fade 220ms linear both;
+  }
+  .sheet {
+    transform: none;
+    opacity: 0;
+    transition:
+      opacity var(--motion-base) linear,
+      visibility 0s linear var(--motion-base);
+  }
+  .sheet[data-open='true'] {
+    opacity: 1;
+    transition:
+      opacity var(--motion-base) linear,
+      visibility 0s;
+  }
+  .toast {
+    transform: translate(-50%, 0);
+    transition: opacity 200ms linear;
+  }
+  body[data-state='Locking'] .avatar-stage {
+    transform: none;
+  }
+  .btn:hover:not(:disabled),
+  .badge:hover,
+  .btn-primary:active:not(:disabled) {
+    transform: none;
+  }
+  .track::after,
+  .check,
+  .card-body,
+  .chip-body {
+    transition: none;
+  }
+  .relock-glow {
+    opacity: 0.8;
+  }
+  .music-notes {
+    display: none !important;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes drop {
+  from {
+    transform: translateY(-60%) rotate(var(--tilt));
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(var(--tilt));
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes reveal {
+  from {
+    transform: scale(0.8);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes bounce {
+  40% {
+    transform: scale(1.04);
+  }
+  70% {
+    transform: scale(0.98);
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes letter-wave {
+  0%,
+  20%,
+  100% {
+    translate: 0 0;
+  }
+  7% {
+    translate: 0 -0.1em;
+  }
+  13% {
+    translate: 0 0.02em;
+  }
+}
+@keyframes ping {
+  0%,
+  55% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.1, 1.32);
+    opacity: 0;
+  }
+}
+@keyframes note-float {
+  0% {
+    transform: translate(0, 24px) scale(0.6) rotate(-8deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  60% {
+    transform: translate(10px, -90px) scale(1) rotate(8deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-6px, -170px) scale(0.9) rotate(-6deg);
+    opacity: 0;
+  }
+}

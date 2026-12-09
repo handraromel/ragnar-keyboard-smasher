@@ -1,0 +1,380 @@
+@font-face {
+  font-family: 'Fredoka';
+  src: url('/fonts/fredoka.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-display);
+  /* Scheme colours cross-fade (§3.7.2): the custom properties change, these properties ease. */
+  transition: background-color 300ms var(--ease-in-out);
+}
+
+body[data-state='Locked'],
+body[data-state='Unlocking'] {
+  cursor: none; /* the system cursor is hidden; the game draws its own (§3.1) */
+  background: #000;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The one canvas: ambient menu scene behind the menu, the game while Locked. */
+.game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  contain: strict;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2vmin;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4vmin;
+}
+
+.avatar-stage {
+  position: relative;
+}
+
+/* ---- avatar ------------------------------------------------------------------------------ */
+
+.avatar-wrap {
+  position: relative;
+  width: clamp(140px, 24vmin, 240px);
+  aspect-ratio: 1;
+}
+
+.halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--c1),
+    var(--c2),
+    var(--c3),
+    var(--c4),
+    var(--c5),
+    var(--c1)
+  );
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%);
+  mask: radial-gradient(circle, transparent 62%, #000 63%);
+}
+
+.avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 8px solid var(--plate);
+  background: var(--plate);
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+}
+
+.badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 4px solid var(--plate);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.3);
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+}
+
+.badge:active {
+  transform: translateY(2px);
+}
+
+/* ---- title -------------------------------------------------------------------------------- */
+
+.title {
+  margin: 0;
+  font-size: clamp(56px, 12vmin, 132px);
+  line-height: 1;
+}
+
+#title-letters span {
+  display: inline-block;
+  color: var(--c);
+  transform: rotate(var(--tilt));
+  -webkit-text-stroke: 0.12em var(--outline);
+  paint-order: stroke fill;
+  filter: none;
+  /* A hard dark under-edge so light letters (pastel yellow) still read on a light scene. */
+  text-shadow: 0 0.06em 0 rgb(43 33 64 / 0.45);
+}
+
+.subtitle {
+  margin: 0;
+  padding: 0.3em 1em;
+  border-radius: 999px;
+  background: var(--plate);
+  color: var(--on-plate);
+  font-size: clamp(20px, 4vmin, 40px);
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.15);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vmin;
+  margin-top: 2vmin;
+}
+
+/* ---- buttons ------------------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  min-height: 48px;
+  min-width: 48px;
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.btn:focus-visible,
+.badge:focus-visible,
+.switch input:focus-visible + .track,
+.card input:focus-visible + .card-body,
+.color-chip input:focus-visible + .chip-body {
+  outline: 4px solid var(--on-surface);
+  outline-offset: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  width: min(80vw, 420px);
+  min-height: 96px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 40px;
+  box-shadow: 0 8px 0 var(--accent-dark);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 var(--accent-dark);
+}
+
+.btn-secondary {
+  padding: 0 2em;
+  border-radius: 999px;
+  background: var(--plate);
+  color: var(--link);
+  font-size: 22px;
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.18);
+}
+
+.btn-quit {
+  padding: 0 1.2em;
+  border-radius: 999px;
+  background: var(--plate);
+  color: var(--on-plate);
+  font-size: 16px;
+}
+
+/* ---- footer ------------------------------------------------------------------------------- */
+
+.footer {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1.5vmin 2vmin;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hint,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: var(--plate);
+  color: var(--on-plate);
+}
+
+/* ---- toast, error panel, esc ring, relock glow ------------------------------------------- */
+
+.toast {
+  position: fixed;
+  top: 2vmin;
+  left: 50%;
+  z-index: 30;
+  max-width: min(90vw, 640px);
+  padding: 0.8em 1.4em;
+  border-radius: 14px;
+  background: var(--on-surface);
+  color: var(--surface);
+  font-size: 18px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -160%);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 400ms var(--ease-spring);
+}
+
+.toast[data-show='true'] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.error-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+.error-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  max-width: min(90vw, 560px);
+  padding: 2em;
+  border-radius: 24px;
+  background: var(--plate);
+  color: var(--on-plate);
+  text-align: center;
+  font-size: 20px;
+}
+
+.error-card h2,
+.error-card p {
+  margin: 0;
+}
+
+.esc-ring {
+  position: fixed;
+  right: 2.5vmin;
+  bottom: 2.5vmin;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+  color: #fff;
+}
+
+.esc-ring[data-show='true'] {
+  opacity: 0.5; /* low contrast on purpose: it must not draw the baby's eye (§3.2) */
+}
+
+.ring-track,
+.ring-fill {
+  fill: none;
+  stroke-width: 6;
+}
+
+.ring-track {
+  stroke: rgb(255 255 255 / 0.25);
+}
+
+.ring-fill {
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-dasharray: 163.36; /* 2π × 26 */
+  stroke-dashoffset: 163.36;
+  transform: rotate(-90deg);
+  transform-origin: 32px 32px;
+}
+
+.esc-ring[data-draining='true'] .ring-fill {
+  transition: stroke-dashoffset 300ms var(--ease-out);
+}
+
+.ring-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+}
+
+.relock-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  box-shadow: inset 0 0 12vmin 2vmin rgb(255 255 255 / 0.55);
+}
+
+.music-notes {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}

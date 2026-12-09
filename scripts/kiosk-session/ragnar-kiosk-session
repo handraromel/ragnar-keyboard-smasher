@@ -1,0 +1,10 @@
+#!/bin/sh
+# Starts Ragnar the Keyboard Smasher alone, inside `cage` (a one-window Wayland kiosk compositor
+# with no desktop shortcuts of its own). Used by ragnar-kiosk.desktop as a separate login session
+# for a dedicated "baby" user (docs/linux-setup.md §4).
+#
+# cage does NOT pass -s, so it also ignores Ctrl+Alt+F1..F12 VT switching. The app's own Quit
+# button (start menu, after the 10-second Esc hold) ends the session and returns to the login screen.
+set -eu
+export XDG_SESSION_TYPE=wayland
+exec cage -- ragnar-keyboard-smasher --ozone-platform=wayland
