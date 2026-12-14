@@ -3,8 +3,33 @@ import { SCHEMES } from '../../src/game/palette';
 import { SceneCache, type Layer } from '../../src/render/scene-cache';
 import { standardTheme } from '../../src/themes/standard';
 
+// Node has no Path2D; the Standard scene only builds shapes and fills them.
+vi.stubGlobal(
+  'Path2D',
+  class {
+    arc = vi.fn();
+    arcTo = vi.fn();
+    moveTo = vi.fn();
+    lineTo = vi.fn();
+    bezierCurveTo = vi.fn();
+    quadraticCurveTo = vi.fn();
+    closePath = vi.fn();
+    rect = vi.fn();
+    roundRect = vi.fn();
+    ellipse = vi.fn();
+  },
+);
+
 function cache() {
-  const ctx = { setTransform: vi.fn(), beginPath: vi.fn(), arc: vi.fn(), fill: vi.fn() };
+  const ctx = {
+    setTransform: vi.fn(),
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    scale: vi.fn(),
+    fill: vi.fn(),
+  };
   const created: [number, number][] = [];
   const c = new SceneCache((w, h) => {
     created.push([w, h]);

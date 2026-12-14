@@ -19,7 +19,7 @@ text for the child to read. A parent sets it up on a friendly start menu (profil
 ```fish
 pnpm install
 pnpm dist:linux
-sudo pacman -U release/ragnar-keyboard-smasher-0.1.0.pacman     # or run release/*.AppImage
+sudo pacman -U release/ragnar-keyboard-smasher-0.2.0.pacman     # or run release/*.AppImage
 ```
 
 Then launch **Ragnar the Keyboard Smasher** from the app menu, or run `ragnar-keyboard-smasher`.

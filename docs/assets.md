@@ -20,7 +20,7 @@ Every bundled asset is recorded here with its source and license (plan §3.5, §
 
 | Asset | Source | License | Notes |
 |---|---|---|---|
-| Galaxy, Ocean & Beach, Mountain Farm characters (`src/themes/{galaxy,ocean,farm}/art/*.svg`) | [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, `2D/svg/` on `main`, fetched 2026-12-14 | Apache 2.0 (`src/themes/LICENSE-noto-emoji.txt`) | **Modified:** optimized with svgo, re-framed to a 100×100 viewBox; fish, turtle and tractor mirrored. Code points are listed below. |
+| Galaxy, Ocean & Beach, Mountain Farm characters (`src/themes/{galaxy,ocean,farm}/art/*.svg`) | [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, `2D/svg/` on `main`, fetched 2026-12-14 | Apache 2.0 (`public/LICENSE-noto-emoji.txt`) | **Modified:** optimized with svgo, re-framed to a 100×100 viewBox; fish, turtle and tractor mirrored. Code points are listed below. |
 | Starfish, beach ball, peek-a-boo frames, cursors' frames, scenes, Standard shape faces | Drawn for this repo (`sprites.ts`, `scene.ts`, `game/shapes.ts`) | Original work of this repo | No third-party artwork. |
 
 Noto Emoji code points: galaxy `planet` 1F30D, `ringed` 1FA90, `star` 1F31F, `moon` 1F31C, `rocket` 1F680, `comet` 2604, `alien` 1F6F8; ocean `fish` 1F420, `crab` 1F980, `shell` 1F41A, `jellyfish` 1FABC, `whale` 1F433, `turtle` 1F422; farm `cow` 1F42E, `sheep` 1F411, `chicken` 1F425, `pig` 1F437, `tractor` 1F69C, `sunflower` 1F33B, `apple` 1F34E, `duck` 1F986.
