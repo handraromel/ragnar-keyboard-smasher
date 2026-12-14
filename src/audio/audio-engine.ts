@@ -491,11 +491,12 @@ export class AudioEngine {
       this.#playOne(r, hz, delayS, silent);
       return;
     }
-    // A cluck, a putt-putt, a beep-boop: the same tone a few times, each one `pitchStep` higher.
+    // A cheep-cheep, a toot-toot, an arpeggio: the same tone a few times, as a tune or a staircase.
     for (let i = 0; i < rep.count; i++) {
+      const semis = rep.semitones?.[i];
       this.#playOne(
         r,
-        hz * (rep.pitchStep ?? 1) ** i,
+        semis === undefined ? hz * (rep.pitchStep ?? 1) ** i : hz * 2 ** (semis / 12),
         delayS + (i * rep.gapMs) / 1000,
         silent || i > 0,
       );

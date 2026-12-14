@@ -98,5 +98,6 @@ overrule the operating system.
 
 ## Licence
 
-[MIT](LICENSE). The bundled font (Fredoka) is SIL OFL 1.1; all art and sound are original to this repository
+[MIT](LICENSE). The bundled font (Fredoka) is SIL OFL 1.1; the themed characters are
+from Noto Emoji (Apache 2.0); the other art and all sound are original to this repository
 ([docs/assets.md](docs/assets.md)).

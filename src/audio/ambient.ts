@@ -48,20 +48,32 @@ export function renderAmbient(recipe: AmbientRecipe, sampleRate: number): Float3
   const n = Math.round(recipe.seconds * sampleRate);
   switch (recipe.kind) {
     case 'hum': {
+      // Space "twinkles": a very quiet major chord with soft music-box notes over it.
       const out = new Float32Array(n);
       // Every partial has a whole number of cycles in the loop, so the seam cannot click.
-      const partials = [1, 1.5, 2, 3.01].map((m, i) => ({
+      const partials = [2, 2.5, 3].map((m) => ({
         f: Math.max(1, Math.round(recipe.baseHz * m * recipe.seconds)) / recipe.seconds,
-        a: [0.5, 0.22, 0.16, 0.06][i] ?? 0.05,
-        p: i * 1.7,
+        a: 0.03,
       }));
       for (let i = 0; i < n; i++) {
         const t = i / sampleRate;
         let v = 0;
-        for (const p of partials) v += p.a * Math.sin(TAU * p.f * t + p.p);
+        for (const p of partials) v += p.a * Math.sin(TAU * p.f * t);
         out[i] = v * (0.7 + 0.3 * Math.sin((TAU * i) / n));
       }
-      return normalize(out, 0.35);
+      const rnd = seeded(17);
+      const notes = [8, 10, 12, 16, 20]; // C6 E6 G6 C7 E7 over a C3 base
+      for (let at = 0.3; at + 0.9 < recipe.seconds; at += 0.9) {
+        const f = recipe.baseHz * (notes[Math.floor(rnd() * notes.length)] ?? 8);
+        const i0 = Math.round(at * sampleRate);
+        const len = Math.round(0.8 * sampleRate);
+        for (let i = 0; i < len && i0 + i < n; i++) {
+          const t = i / sampleRate;
+          const env = Math.min(1, t / 0.01) * Math.exp(-t * 6) * (1 - i / len);
+          out[i0 + i] = (out[i0 + i] ?? 0) + Math.sin(TAU * f * t) * env * 0.16;
+        }
+      }
+      return out;
     }
     case 'waves':
       return normalize(
@@ -82,7 +94,8 @@ export function renderAmbient(recipe: AmbientRecipe, sampleRate: number): Float3
       const calls = Math.max(3, Math.round(recipe.seconds / 1.8));
       for (let c = 0; c < calls; c++) {
         const start = 0.4 + rnd() * (recipe.seconds - 1.4);
-        const base = 2400 + rnd() * 1600;
+        // Tunes, not noise: each bird sings on a note of a high C major pentatonic.
+        const base = [2093, 2349, 2637, 3136][Math.floor(rnd() * 4)] ?? 2093;
         const chirps = 2 + Math.floor(rnd() * 3);
         for (let k = 0; k < chirps; k++) {
           const t0 = start + k * 0.16;
@@ -91,23 +104,28 @@ export function renderAmbient(recipe: AmbientRecipe, sampleRate: number): Float3
           let phase = 0;
           for (let i = 0; i < len && i0 + i < n; i++) {
             const u = i / len;
-            const f = base * (1 + 0.35 * u) * (k % 2 === 0 ? 1 : 1.12);
+            const f = base * (1 + 0.12 * u) * (k % 2 === 0 ? 1 : 1.25);
             phase += (TAU * f) / sampleRate;
-            out[i0 + i] = (out[i0 + i] ?? 0) + Math.sin(phase) * Math.sin(Math.PI * u) ** 2 * 0.3;
+            out[i0 + i] = (out[i0 + i] ?? 0) + Math.sin(phase) * Math.sin(Math.PI * u) ** 2 * 0.2;
           }
         }
       }
       return out;
     }
     case 'crickets': {
+      // A friendly night: two soft "chirrup"s a second, rounded so they never buzz.
       const out = new Float32Array(n);
-      const group = Math.round(0.25 * sampleRate); // 4 chirp-groups a second: loops every 0.25 s
-      const f = 4200;
+      const group = Math.round(0.5 * sampleRate);
+      const step = Math.round(0.07 * sampleRate);
+      const len = Math.round(0.045 * sampleRate);
+      const f = 2637;
       for (let i = 0; i < n; i++) {
         const g = i % group;
-        const pulse = Math.floor(g / (0.05 * sampleRate)); // 3 pulses of 25 ms per group
-        const inPulse = g % Math.round(0.05 * sampleRate) < 0.025 * sampleRate && pulse < 3;
-        if (inPulse) out[i] = Math.sin((TAU * f * i) / sampleRate) * 0.12;
+        const k = g % step;
+        if (g < step * 3 && k < len) {
+          const env = Math.sin((Math.PI * k) / len) ** 2;
+          out[i] = Math.sin((TAU * f * i) / sampleRate) * env * 0.06;
+        }
       }
       return out;
     }

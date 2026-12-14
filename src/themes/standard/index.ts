@@ -1,3 +1,5 @@
+import { seeded } from '../../core/rng';
+import { shapePaths } from '../../game/shapes';
 import type { ThemePack } from '../theme';
 import { standardSound, standardSounds } from './sounds';
 
@@ -28,15 +30,24 @@ export const standardTheme: ThemePack = {
   sound: standardSound,
   scene: {
     buildStatic(ctx, w, h, tokens) {
-      // A loose grid of soft dots, drawn once per resize.
-      const step = Math.max(72, Math.round(Math.min(w, h) / 9));
-      ctx.globalAlpha = 0.5;
+      // A loose confetti of soft dots, stars and hearts, drawn once per resize.
+      const step = Math.max(90, Math.round(Math.min(w, h) / 7));
+      const r = seeded(9);
+      const paths = shapePaths();
+      const marks = [paths.get('circle'), paths.get('star'), paths.get('heart')];
       ctx.fillStyle = tokens.dots;
       for (let row = 0, y = step / 2; y < h + step; row++, y += step) {
         for (let x = (row % 2) * (step / 2); x < w + step; x += step) {
-          ctx.beginPath();
-          ctx.arc(x, y, step * 0.09, 0, Math.PI * 2);
-          ctx.fill();
+          const mark = marks[Math.floor(r() * marks.length)];
+          if (mark === undefined) continue;
+          const size = step * (0.07 + r() * 0.1);
+          ctx.save();
+          ctx.translate(x + (r() - 0.5) * step * 0.4, y + (r() - 0.5) * step * 0.4);
+          ctx.rotate((r() - 0.5) * 1.2);
+          ctx.scale(size, size);
+          ctx.globalAlpha = 0.45 + r() * 0.35;
+          ctx.fill(mark);
+          ctx.restore();
         }
       }
       ctx.globalAlpha = 1;

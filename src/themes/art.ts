@@ -1,63 +1,47 @@
 /**
- * Tiny helpers for the original SVG art (docs/assets.md): a 100×100 canvas, thick rounded dark
- * outlines, flat fills, friendly faces. `{{b}}` / `{{a}}` are the scheme tints (`sprite-atlas.ts`).
+ * Helpers for the sprites drawn in this repo (docs/assets.md), in the same glossy style as the
+ * bundled Noto Emoji art next to them: a 100×100 canvas, soft gradients, friendly faces.
+ * `{{b}}` / `{{a}}` are the scheme tints (`sprite-atlas.ts`).
  */
-export const INK = '#2b2140';
-export const OUTLINE = `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+const INK = '#3a2418';
 
 /** Wraps markup in the shared 100×100 `<svg>`. */
 export function svg(body: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">${body}</svg>`;
 }
 
-/** Two eyes with a glint and a small smile centred at (cx, cy); `s` scales it. */
+/** Big glossy eyes, rosy cheeks and a smile centred at (cx, cy); `s` scales it. */
 export function face(cx: number, cy: number, s = 1): string {
-  const ex = 7 * s;
-  const r = 3.4 * s;
   const eye = (x: number): string =>
-    `<circle cx="${x}" cy="${cy}" r="${r}" fill="${INK}"/><circle cx="${x + r * 0.35}" cy="${cy - r * 0.4}" r="${r * 0.35}" fill="#fff"/>`;
-  const sx = 6 * s;
-  const sy = cy + 6 * s;
+    `<ellipse cx="${x}" cy="${cy}" rx="${3.8 * s}" ry="${4.6 * s}" fill="${INK}"/>` +
+    `<circle cx="${x + 1.3 * s}" cy="${cy - 1.8 * s}" r="${1.5 * s}" fill="#fff"/>`;
+  const cheek = (x: number): string =>
+    `<ellipse cx="${x}" cy="${cy + 7 * s}" rx="${4.5 * s}" ry="${3 * s}" fill="#ff4f7b" opacity=".45"/>`;
   return (
-    eye(cx - ex) +
-    eye(cx + ex) +
-    `<path d="M${cx - sx} ${sy} Q${cx} ${sy + 7 * s} ${cx + sx} ${sy}" fill="none" stroke="${INK}" stroke-width="${2.6 * s}" stroke-linecap="round"/>`
+    cheek(cx - 13 * s) +
+    cheek(cx + 13 * s) +
+    eye(cx - 8 * s) +
+    eye(cx + 8 * s) +
+    `<path d="M${cx - 5 * s} ${cy + 7 * s} Q${cx} ${cy + 13 * s} ${cx + 5 * s} ${cy + 7 * s}" fill="none" stroke="${INK}" stroke-width="${2.6 * s}" stroke-linecap="round"/>`
   );
 }
 
-/** A filled, outlined shape. */
-export function shape(d: string, fill: string, extra = ''): string {
-  return `<path d="${d}" fill="${fill}" ${OUTLINE} ${extra}/>`;
-}
-
-export function circle(cx: number, cy: number, r: number, fill: string): string {
-  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${OUTLINE}/>`;
-}
-
-export function ellipse(
-  cx: number,
-  cy: number,
-  rx: number,
-  ry: number,
-  fill: string,
-  rot = 0,
-): string {
-  const t = rot === 0 ? '' : ` transform="rotate(${rot} ${cx} ${cy})"`;
-  return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${OUTLINE}${t}/>`;
-}
-
-/** An outline-free dot or blob (cheeks, spots). */
-export function dot(cx: number, cy: number, r: number, fill: string, opacity = 1): string {
-  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" opacity="${opacity}"/>`;
-}
-
-/** A regular star polygon path around (cx, cy). */
-export function starPath(cx: number, cy: number, outer: number, inner: number, points = 5): string {
-  let d = '';
-  for (let i = 0; i < points * 2; i++) {
+/** A star path with rounded tips and valleys around (cx, cy). */
+export function softStarPath(cx: number, cy: number, outer: number, inner: number): string {
+  const point = (i: number): [number, number] => {
     const r = i % 2 === 0 ? outer : inner;
-    const a = -Math.PI / 2 + (i * Math.PI) / points;
-    d += `${i === 0 ? 'M' : 'L'}${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)} `;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  };
+  const mix = (a: [number, number], b: [number, number], k: number): string =>
+    `${(a[0] + (b[0] - a[0]) * k).toFixed(1)} ${(a[1] + (b[1] - a[1]) * k).toFixed(1)}`;
+  let d = '';
+  for (let i = 0; i < 10; i++) {
+    const prev = point((i + 9) % 10);
+    const here = point(i);
+    const next = point((i + 1) % 10);
+    const k = i % 2 === 0 ? 0.3 : 0.15;
+    d += `${i === 0 ? 'M' : 'L'}${mix(here, prev, k)} Q${mix(here, here, 0)} ${mix(here, next, k)} `;
   }
   return `${d}Z`;
 }

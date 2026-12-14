@@ -1,9 +1,10 @@
 import type { AmbientRecipe, SoundProfile, ThemeSounds } from '../../audio/sound-profile';
 
 /**
- * Mountain Farm sounds: all synthesized (docs/assets.md). A moo, a baa, a cluck, an oink, a quack,
- * a putt-putt tractor, a flower chime and an apple crunch; letters get a xylophone / wood-block
- * note; birds and a breeze loop under the play (crickets in Night).
+ * Mountain Farm sounds: all synthesized (docs/assets.md). Cartoon animals rather than imitations:
+ * a sunny moo, a giggly baa, cheeps, a bouncy oink, a toot-toot tractor, a flower arpeggio, apple
+ * pops and two quacks, all bright and in a major key. Letters get a marimba note; birds sing under
+ * the play (soft crickets in Night).
  */
 export const farmSounds: ThemeSounds = {
   perCharacter: [],
@@ -19,99 +20,98 @@ export const farmSound: SoundProfile = {
   note: {
     wave: 'sine',
     hz: 523.25,
-    attackMs: 2,
-    decayMs: 230,
+    attackMs: 3,
+    decayMs: 320,
     gain: 0.5,
-    fm: { ratio: 3, depth: 260 },
+    fm: { ratio: 4, depth: 150 },
+    echo: true,
   },
   characters: [
     {
-      wave: 'sawtooth',
-      hz: 130,
-      sweep: 1.25,
-      attackMs: 60,
-      decayMs: 900,
-      gain: 0.5,
-      lowpassHz: 700,
-      vibrato: { hz: 5, depth: 6 },
-    }, // cow: moo
-    {
-      wave: 'sawtooth',
-      hz: 330,
-      sweep: 0.85,
-      attackMs: 20,
-      decayMs: 600,
-      gain: 0.34,
-      lowpassHz: 1500,
-      vibrato: { hz: 22, depth: 30 },
-    }, // sheep: baa
-    {
-      wave: 'square',
-      hz: 520,
-      sweep: 0.6,
-      attackMs: 3,
-      decayMs: 80,
-      gain: 0.22,
-      lowpassHz: 2200,
-      repeat: { count: 3, gapMs: 85, pitchStep: 0.93 },
-    }, // chicken: cluck-cluck
-    {
-      wave: 'sawtooth',
-      hz: 160,
-      sweep: 0.6,
-      attackMs: 5,
-      decayMs: 260,
-      gain: 0.42,
-      lowpassHz: 900,
-      repeat: { count: 2, gapMs: 190, pitchStep: 1.1 },
-    }, // pig: oink-oink
-    {
-      wave: 'sawtooth',
-      hz: 80,
-      sweep: 0.8,
-      attackMs: 4,
-      decayMs: 120,
+      wave: 'triangle',
+      hz: 261.63,
+      sweep: 1.26,
+      attackMs: 40,
+      decayMs: 520,
       gain: 0.55,
-      lowpassHz: 300,
-      repeat: { count: 4, gapMs: 120 },
-    }, // tractor: putt-putt
+      lowpassHz: 2000,
+      vibrato: { hz: 5, depth: 4 },
+    }, // cow: a sunny "moo" that goes up, like a smile
+    {
+      wave: 'triangle',
+      hz: 523.25,
+      sweep: 1.12,
+      attackMs: 15,
+      decayMs: 420,
+      gain: 0.4,
+      lowpassHz: 2800,
+      vibrato: { hz: 9, depth: 18 },
+    }, // sheep: a giggly "baa"
     {
       wave: 'sine',
-      hz: 880,
-      attackMs: 3,
-      decayMs: 500,
-      gain: 0.34,
-      fm: { ratio: 3, depth: 200 },
-      echo: true,
-    }, // sunflower: ting
+      hz: 1568,
+      sweep: 1.3,
+      attackMs: 4,
+      decayMs: 90,
+      gain: 0.32,
+      repeat: { count: 3, gapMs: 110, semitones: [0, 2, 5] },
+    }, // chick: cheep-cheep-cheep
+    {
+      wave: 'triangle',
+      hz: 392,
+      sweep: 1.5,
+      attackMs: 6,
+      decayMs: 150,
+      gain: 0.5,
+      lowpassHz: 2200,
+      repeat: { count: 2, gapMs: 170, semitones: [0, 4] },
+    }, // pig: bouncy oink-oink
     {
       wave: 'square',
-      hz: 900,
-      sweep: 0.3,
-      attackMs: 2,
-      decayMs: 50,
-      gain: 0.22,
-      lowpassHz: 3000,
-      repeat: { count: 2, gapMs: 45 },
-    }, // apple: crunch
-    {
-      wave: 'sawtooth',
-      hz: 420,
-      sweep: 0.7,
-      attackMs: 4,
-      decayMs: 130,
-      gain: 0.3,
+      hz: 523.25,
+      attackMs: 8,
+      decayMs: 160,
+      gain: 0.18,
       lowpassHz: 1800,
-      repeat: { count: 2, gapMs: 140, pitchStep: 0.92 },
+      repeat: { count: 3, gapMs: 150, semitones: [0, 0, 7] },
+    }, // tractor: toot-toot-toot!
+    {
+      wave: 'sine',
+      hz: 1046.5,
+      attackMs: 3,
+      decayMs: 420,
+      gain: 0.28,
+      fm: { ratio: 3, depth: 120 },
+      echo: true,
+      repeat: { count: 4, gapMs: 75, semitones: [0, 4, 7, 12] },
+    }, // sunflower: a rising chime
+    {
+      wave: 'sine',
+      hz: 587.33,
+      sweep: 2,
+      attackMs: 2,
+      decayMs: 90,
+      gain: 0.45,
+      repeat: { count: 2, gapMs: 100, semitones: [0, 5] },
+    }, // apple: pop-pop
+    {
+      wave: 'square',
+      hz: 659.25,
+      sweep: 0.9,
+      attackMs: 8,
+      decayMs: 130,
+      gain: 0.2,
+      lowpassHz: 1700,
+      repeat: { count: 2, gapMs: 160, semitones: [0, 0] },
     }, // duck: quack-quack
   ],
   wheel: {
-    wave: 'sawtooth',
-    hz: 200,
-    sweep: 0.5,
-    attackMs: 150,
-    decayMs: 700,
-    gain: 0.18,
-    lowpassHz: 600,
+    wave: 'sine',
+    hz: 523.25,
+    sweep: 2,
+    attackMs: 60,
+    decayMs: 500,
+    gain: 0.25,
+    echo: true,
   },
 };

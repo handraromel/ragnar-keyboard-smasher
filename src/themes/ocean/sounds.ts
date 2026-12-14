@@ -1,9 +1,9 @@
 import type { SoundProfile, ThemeSounds } from '../../audio/sound-profile';
 
 /**
- * Ocean & Beach sounds: all synthesized (docs/assets.md). Bloops and bubbles for the fish and the
- * turtle, a click-click for the crab, a whale song, a bouncing beach ball; letters get a marimba
- * with a pitch "bloop"; gentle waves loop under the play.
+ * Ocean & Beach sounds: all synthesized (docs/assets.md). Rising bubbles for the fish, xylophone
+ * taps for the crab, twinkles for the starfish, a happy whale song and a bouncing beach ball, all
+ * in a major key; letters get a marimba with a pitch "bloop"; gentle waves loop under the play.
  */
 export const oceanSounds: ThemeSounds = {
   perCharacter: [],
@@ -26,87 +26,85 @@ export const oceanSound: SoundProfile = {
   characters: [
     {
       wave: 'sine',
-      hz: 300,
-      sweep: 3,
+      hz: 523.25,
+      sweep: 1.8,
       attackMs: 3,
-      decayMs: 180,
+      decayMs: 130,
       gain: 0.5,
-      repeat: { count: 3, gapMs: 70, pitchStep: 1.25 },
-    }, // fish: bubbly bloops
+      repeat: { count: 3, gapMs: 80, semitones: [0, 4, 7] },
+    }, // fish: bubbles going up
     {
-      wave: 'square',
-      hz: 1800,
+      wave: 'triangle',
+      hz: 1046.5,
       attackMs: 2,
-      decayMs: 25,
-      gain: 0.18,
-      repeat: { count: 3, gapMs: 55 },
-    }, // crab: click-click-click
+      decayMs: 90,
+      gain: 0.4,
+      repeat: { count: 3, gapMs: 90, semitones: [0, 0, 7] },
+    }, // crab: tap-tap-tip
     {
       wave: 'sine',
-      hz: 1200,
+      hz: 1046.5,
       attackMs: 3,
       decayMs: 360,
       gain: 0.3,
-      fm: { ratio: 2.5, depth: 300 },
+      fm: { ratio: 2.5, depth: 180 },
       echo: true,
+      repeat: { count: 3, gapMs: 85, semitones: [0, 4, 7] },
     }, // starfish: twinkle
     {
       wave: 'triangle',
-      hz: 700,
-      sweep: 0.8,
-      attackMs: 3,
-      decayMs: 500,
-      gain: 0.35,
-      lowpassHz: 2500,
+      hz: 783.99,
+      attackMs: 4,
+      decayMs: 550,
+      gain: 0.38,
+      lowpassHz: 3000,
       echo: true,
     }, // shell: soft chime
     {
       wave: 'sine',
-      hz: 200,
-      sweep: 2,
+      hz: 440,
+      sweep: 1.5,
       attackMs: 8,
       decayMs: 380,
-      gain: 0.5,
-      vibrato: { hz: 14, depth: 30 },
-    }, // jellyfish: squelch
+      gain: 0.45,
+      vibrato: { hz: 10, depth: 25 },
+    }, // jellyfish: wibble-wobble
     {
       wave: 'sine',
-      hz: 150,
-      sweep: 2.2,
-      attackMs: 120,
-      decayMs: 1200,
-      gain: 0.5,
-      vibrato: { hz: 5, depth: 12 },
-      lowpassHz: 800,
+      hz: 392,
+      sweep: 1.5,
+      attackMs: 60,
+      decayMs: 750,
+      gain: 0.45,
+      vibrato: { hz: 5, depth: 8 },
       echo: true,
-    }, // whale: song
+    }, // whale: a happy "hello"
     {
       wave: 'sine',
-      hz: 220,
-      sweep: 0.45,
+      hz: 329.63,
+      sweep: 1.7,
       attackMs: 3,
-      decayMs: 160,
-      gain: 0.6,
-      repeat: { count: 3, gapMs: 140 },
-    }, // beach ball: boing-boing
+      decayMs: 140,
+      gain: 0.55,
+      repeat: { count: 3, gapMs: 140, semitones: [0, 4, 7] },
+    }, // beach ball: boing-boing-boing
     {
       wave: 'triangle',
-      hz: 260,
-      sweep: 1.5,
+      hz: 392,
+      sweep: 1.25,
       attackMs: 4,
       decayMs: 220,
       gain: 0.5,
-      repeat: { count: 2, gapMs: 150 },
+      repeat: { count: 2, gapMs: 160, semitones: [0, 5] },
     }, // turtle: bloop-bloop
   ],
   wheel: {
     wave: 'sine',
-    hz: 90,
-    sweep: 2.2,
-    attackMs: 150,
-    decayMs: 800,
+    hz: 261.63,
+    sweep: 2,
+    attackMs: 120,
+    decayMs: 700,
     gain: 0.3,
-    lowpassHz: 700,
     echo: true,
   },
 };

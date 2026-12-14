@@ -2,10 +2,11 @@ import { CURSOR_SIZE_PX, MAX_DPR, PEEKABOO_PHOTO_RATIO, SCHEME_FADE_MS } from '.
 import { createPose, particleState, pose, rippleProgress, type Pose } from '../game/motion';
 import { cursorSquish, type Game } from '../game/game';
 import { characterColor, SCHEMES, type SchemeId, type SchemeTokens } from '../game/palette';
-import { shapePaths } from '../game/shapes';
+import { decorateShape, shapePaths } from '../game/shapes';
 import type { SpriteAtlas } from '../themes/sprite-atlas';
 import type { BackgroundSource, ThemePack } from '../themes/theme';
 import { reportError } from '../core/errors';
+import { sparklePath } from '../themes/scene-util';
 import { createBackgroundSource } from './background';
 import { createDomLayer, SceneCache, type Layer } from './scene-cache';
 
@@ -364,10 +365,11 @@ export class CanvasRenderer {
       }
       const def = this.#theme.characters[e.sprite];
       const path = def === undefined ? undefined : paths.get(def.id);
-      if (path === undefined) continue;
+      if (def === undefined || path === undefined) continue;
       ctx.lineWidth = 0.16;
       ctx.stroke(path);
       ctx.fill(path);
+      decorateShape(ctx, def.id, path);
     }
     ctx.globalAlpha = 1;
   }
@@ -449,6 +451,15 @@ export class CanvasRenderer {
         ctx.roundRect(-46, -54, 92, 108, 14);
         ctx.fill();
         ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.beginPath();
+        ctx.roundRect(-39, -47, 78, 94, 9);
+        ctx.fill();
+        ctx.fillStyle = farm.edge;
+        ctx.beginPath();
+        ctx.arc(-34, -42, 3.5, 0, Math.PI * 2);
+        ctx.arc(34, -42, 3.5, 0, Math.PI * 2);
+        ctx.fill();
         ctx.fillStyle = fill;
         ctx.lineWidth = 10;
         ctx.strokeText(glyph, 0, 6);
@@ -486,8 +497,9 @@ export class CanvasRenderer {
         ctx.arc(st.x, st.y, p.size * st.scale, 0, Math.PI * 2);
         ctx.stroke();
       } else if (style === 'stardust') {
-        ctx.fillRect(st.x - s / 2, st.y - s / 8, s, s / 4); // a four-point twinkle
-        ctx.fillRect(st.x - s / 8, st.y - s / 2, s / 4, s);
+        ctx.beginPath();
+        sparklePath(ctx, st.x, st.y, s * 0.85); // a four-point twinkle
+        ctx.fill();
       } else if (style === 'bubble') {
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -506,7 +518,17 @@ export class CanvasRenderer {
         );
         ctx.fill();
       } else {
-        ctx.fillRect(st.x - s / 2, st.y - s / 2, s, s);
+        // Confetti: round dots with a little star now and then.
+        const star = (p.bornAt + p.size) % 3 < 1 ? shapePaths().get('star') : undefined;
+        if (star !== undefined) {
+          ctx.setTransform(s * dpr, 0, 0, s * dpr, st.x * dpr, st.y * dpr);
+          ctx.fill(star);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        } else {
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, s * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
     ctx.globalAlpha = 1;
@@ -595,5 +617,6 @@ export class CanvasRenderer {
     ctx.strokeStyle = this.#tokens.outline;
     ctx.stroke(path);
     ctx.fill(path);
+    decorateShape(ctx, this.#theme.cursor.id, path);
   }
 }

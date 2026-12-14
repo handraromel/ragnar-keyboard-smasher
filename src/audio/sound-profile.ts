@@ -21,8 +21,16 @@ export interface ToneRecipe {
   readonly vibrato?: { readonly hz: number; readonly depth: number };
   /** Low-pass cutoff in Hz: rounds a saw or square into an animal / engine sound. */
   readonly lowpassHz?: number;
-  /** Play the tone several times (cluck, putt-putt, beep-boop); each repeat's pitch × `pitchStep`. */
-  readonly repeat?: { readonly count: number; readonly gapMs: number; readonly pitchStep?: number };
+  /**
+   * Play the tone several times (cheep-cheep, toot-toot, a little arpeggio). Each repeat's pitch is
+   * `semitones[i]` above `hz` when given (a tune), otherwise × `pitchStep`.
+   */
+  readonly repeat?: {
+    readonly count: number;
+    readonly gapMs: number;
+    readonly pitchStep?: number;
+    readonly semitones?: readonly number[];
+  };
 }
 
 export interface SoundProfile {

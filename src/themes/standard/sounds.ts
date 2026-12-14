@@ -32,8 +32,8 @@ export const standardSound: SoundProfile = {
       fm: { ratio: 3.5, depth: 420 },
       echo: true,
     }, // star: sparkle chime
-    { wave: 'triangle', hz: 170, sweep: 3.4, attackMs: 6, decayMs: 340, gain: 0.6 }, // heart: springy boing
-    { wave: 'square', hz: 1700, sweep: 1.7, attackMs: 3, decayMs: 140, gain: 0.16 }, // triangle: rubber-toy squeak
+    { wave: 'triangle', hz: 261.63, sweep: 2.6, attackMs: 6, decayMs: 340, gain: 0.6 }, // heart: springy boing
+    { wave: 'sine', hz: 1174.66, sweep: 1.6, attackMs: 4, decayMs: 160, gain: 0.34 }, // triangle: rubber-toy squeak
     {
       wave: 'sine',
       hz: 520,

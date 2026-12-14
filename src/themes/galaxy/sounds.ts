@@ -1,80 +1,78 @@
 import type { SoundProfile, ThemeSounds } from '../../audio/sound-profile';
 
 /**
- * Galaxy sounds: all synthesized (docs/assets.md). Whooshes for planets, a sparkle chime for the
- * star, a rumble for the rocket, a "zing" for the comet and a beep-boop for the alien; letters get
- * a bell-like FM note with a soft echo; a quiet space hum loops under the play.
+ * Galaxy sounds: all synthesized (docs/assets.md). Playful space toys in a major key: bwoops and
+ * arpeggios for the planets, a twinkle for the star, a "whee!" for the rocket and a beep-boop-bip
+ * for the UFO; letters get a bell with a soft echo; gentle twinkles loop under the play.
  */
 export const galaxySounds: ThemeSounds = {
   perCharacter: [],
-  ambient: { kind: 'hum', baseHz: 55, seconds: 8 },
+  ambient: { kind: 'hum', baseHz: 130.81, seconds: 8 },
   tada: null,
 };
 
 export const galaxySound: SoundProfile = {
   scale: [0, 2, 4, 7, 9],
-  baseHz: 440,
+  baseHz: 523.25,
   note: {
     wave: 'sine',
-    hz: 440,
+    hz: 523.25,
     sweep: 1.01,
     attackMs: 4,
-    decayMs: 700,
-    gain: 0.38,
-    fm: { ratio: 2, depth: 300 },
+    decayMs: 500,
+    gain: 0.4,
+    fm: { ratio: 2, depth: 180 },
     echo: true,
   },
   characters: [
-    { wave: 'triangle', hz: 180, sweep: 2.6, attackMs: 80, decayMs: 500, gain: 0.42, echo: true }, // planet: whoosh
-    { wave: 'triangle', hz: 300, sweep: 0.45, attackMs: 40, decayMs: 560, gain: 0.4, echo: true }, // ringed: falling whoosh
+    { wave: 'sine', hz: 329.63, sweep: 2, attackMs: 20, decayMs: 340, gain: 0.5, echo: true }, // planet: bwoop!
     {
-      wave: 'sine',
-      hz: 1760,
-      attackMs: 3,
-      decayMs: 700,
-      gain: 0.28,
-      fm: { ratio: 3.5, depth: 500 },
-      echo: true,
-      repeat: { count: 2, gapMs: 90, pitchStep: 1.26 },
-    }, // star: sparkle chime
-    {
-      wave: 'sine',
-      hz: 330,
+      wave: 'triangle',
+      hz: 523.25,
       attackMs: 4,
-      decayMs: 900,
+      decayMs: 260,
       gain: 0.4,
-      fm: { ratio: 2, depth: 200 },
       echo: true,
-    }, // moon: low bell
-    { wave: 'sawtooth', hz: 70, sweep: 3, attackMs: 120, decayMs: 900, gain: 0.5, lowpassHz: 400 }, // rocket: rumble
+      repeat: { count: 3, gapMs: 90, semitones: [0, 7, 12] },
+    }, // ringed: round and up
     {
-      wave: 'sawtooth',
-      hz: 400,
-      sweep: 6,
-      attackMs: 5,
-      decayMs: 380,
-      gain: 0.2,
-      lowpassHz: 3200,
+      wave: 'sine',
+      hz: 1318.51,
+      attackMs: 3,
+      decayMs: 450,
+      gain: 0.28,
+      fm: { ratio: 3.5, depth: 220 },
       echo: true,
-    }, // comet: zing
+      repeat: { count: 3, gapMs: 80, semitones: [0, 3, 8] },
+    }, // star: twinkle twinkle
+    {
+      wave: 'sine',
+      hz: 659.25,
+      attackMs: 6,
+      decayMs: 800,
+      gain: 0.4,
+      fm: { ratio: 2, depth: 100 },
+      echo: true,
+    }, // moon: a soft bell
+    { wave: 'triangle', hz: 261.63, sweep: 4, attackMs: 30, decayMs: 550, gain: 0.45, echo: true }, // rocket: wheee!
+    {
+      wave: 'sine',
+      hz: 1046.5,
+      attackMs: 3,
+      decayMs: 200,
+      gain: 0.3,
+      echo: true,
+      repeat: { count: 4, gapMs: 50, semitones: [0, 4, 7, 12] },
+    }, // comet: zip up
     {
       wave: 'square',
-      hz: 700,
+      hz: 783.99,
       attackMs: 4,
       decayMs: 90,
-      gain: 0.16,
+      gain: 0.15,
       lowpassHz: 2500,
-      repeat: { count: 2, gapMs: 110, pitchStep: 0.7 },
-    }, // alien: beep-boop
+      repeat: { count: 3, gapMs: 110, semitones: [0, 5, 2] },
+    }, // UFO: beep-boop-bip
   ],
-  wheel: {
-    wave: 'sawtooth',
-    hz: 120,
-    sweep: 5,
-    attackMs: 120,
-    decayMs: 700,
-    gain: 0.22,
-    lowpassHz: 800,
-    echo: true,
-  },
+  wheel: { wave: 'sine', hz: 392, sweep: 2.5, attackMs: 60, decayMs: 600, gain: 0.25, echo: true },
 };
